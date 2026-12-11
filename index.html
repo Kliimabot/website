@@ -1,95 +1,297 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="et">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kliimabot: heating monitoring for apartment buildings</title>
-<meta name="description" content="Kliimabot OÜ watches the heating systems of apartment buildings in Estonia and alerts the people responsible when something goes wrong.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kliimabot – maja tehnosüsteemid valve all</title>
+<meta name="claude:search" content="The website of a building-monitoring service for apartment buildings, in Estonian and English. A 3D apartment building turns and opens as you scroll, one chapter per system (heating, solar, ventilation, hot water, leaks, alarms), each marked as working, in pilot or coming. Then two paths, for housing associations and for service companies, how it works, data and security, and a contact form.">
+<meta name="description" content="Kliimabot valvab kortermaja küttesõlme, ventilatsiooni ja teisi tehnosüsteeme, annab varakult teada ja kontrollib, et viga päriselt kaob.">
+<meta name="theme-color" content="#0A3C45">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
 <style>
-  /* Self-hosted (OFL): Manrope for friendly words, IBM Plex Sans for everything else (18 Nov decision). */
-  @font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url(fonts/manrope-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
-  @font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url(fonts/manrope-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
-  @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
-  @font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
-  :root {
-    --brand: #0F5E6B; --brand-deep: #0A3C45; --accent: #17A398; --tint: #D9EEF0;
-    --ink: #10201F; --muted: #4A5C5B; --bg: #F7FAFA; --card: #FFFFFF; --line: #DCE6E6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --brand: #3CC6B4; --ink: #E8F1F0; --muted: #A9BDBB; --bg: #0C1A1C; --card: #12262A; --line: #1F3A3F; --tint: #143A40; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 28px 0 8px; }
-  header svg { height: 40px; width: auto; display: block; }
-  .logo-text { fill: var(--ink); }
-  .logo-house { stroke: var(--brand); }
-  h1, h2 { font-family: "Manrope", "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; }
-  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; letter-spacing: -0.02em; margin: 40px 0 16px; }
-  h2 { font-size: 20px; margin: 0 0 8px; }
-  p { margin: 0 0 14px; }
-  .lead { font-size: 19px; color: var(--muted); }
-  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 20px 0; }
-  ul { margin: 0 0 14px; padding-left: 20px; }
-  a { color: var(--brand); }
-  .btn { display: inline-block; background: var(--brand-deep); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; }
-  @media (prefers-color-scheme: dark) { .btn { background: var(--brand); color: #0C1A1C; } }
-  .et { border-left: 4px solid var(--accent); }
-  footer { color: var(--muted); font-size: 15px; padding: 24px 0 48px; border-top: 1px solid var(--line); margin-top: 32px; }
+/* VOICE calm and trustworthy: a building you can stop worrying about
+   IDEA Magnus's 3D building, opened chapter by chapter, each system with its honest status
+   PICTURE the building itself, full screen, behind glass cards
+   COLOUR brand at night: petrol-deep grounds, mint accent; system colours in the scene (amber heat, yellow sun, blue air)
+   TYPE IBM Plex Sans for everything, Manrope 700 for headings (brand decision 18 Nov), self-hosted
+   LAYOUT his scroll story, then two paths (association, service company), steps, data, contact */
+.st{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.st::before{content:"";width:7px;height:7px;border-radius:4px;background:currentColor}
+.st.live{background:rgba(60,198,180,.18);color:#7FE0D3}.st.pilot{background:rgba(217,238,240,.14);color:#D9EEF0}.st.plan{background:transparent;border:1px solid rgba(235,235,245,.35);color:rgba(235,235,245,.8)}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.card h2{margin:0;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.03em}
+.card p,.band p.lead{margin:0;font-size:17px;line-height:1.55;color:rgba(235,235,245,.8)}
+.card .fine{font-size:14px;color:rgba(235,235,245,.6)}
+.band{position:relative;max-width:1200px;margin:0 auto;padding:110px 24px 60px;box-sizing:border-box}
+.band h2{margin:0 0 20px;font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.04em;max-width:820px}
+.band .lead{max-width:720px;margin-bottom:40px}
+.panel{padding:36px;display:flex;flex-direction:column;gap:18px}
+.panel h3{margin:0;font-weight:700;font-size:28px;letter-spacing:-.03em}
+.panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;color:rgba(235,235,245,.92)}
+.panel li{display:flex;gap:12px}.panel li::before{content:"✓";color:#3CC6B4;flex:none}
+.btn{display:inline-flex;align-items:center;align-self:flex-start;min-height:50px;padding:0 26px;border-radius:999px;background:#F5F5F7;color:#0A0A0B;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:#F5F5F7}
+.btn:hover{color:#0A0A0B;background:#fff}.btn.ghost:hover{color:#F5F5F7;background:rgba(255,255,255,.08)}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.25);font-size:17px}
+.step h3{margin:6px 0 4px;font-size:20px}.step p{margin:0;color:rgba(235,235,245,.75);line-height:1.5}
+.tile{padding:24px;display:flex;flex-direction:column;gap:10px}.tile h3{margin:0;font-size:19px}.tile p{margin:0;color:rgba(235,235,245,.75);line-height:1.5;font-size:15px}
+.dots .dot{width:44px;height:34px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer}
+.dots .dot span{display:block;width:6px;height:6px;border-radius:3px;background:rgba(235,235,245,.35);transition:all .35s}
+.dots .dot.on span{height:20px;background:#F5F5F7}
+.langs{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.langs button{min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:13px;font-family:inherit;background:transparent;color:rgba(235,235,245,.7)}
+.langs button[aria-pressed=true]{background:#F5F5F7;color:#0A0A0B}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+#qerr{margin:0;padding:12px 16px;border-radius:14px;background:rgba(255,69,58,.14);border:1px solid rgba(255,69,58,.4);color:#FFB4AE}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(fonts/manrope-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
+.kb h1,.kb h2,.kb h3{font-family:"Manrope","IBM Plex Sans",system-ui,sans-serif;font-weight:700}
+[hidden]{display:none!important}
+.kb{background:#061113;color:#F5F5F7;min-height:100%;overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:2px solid #3CC6B4;outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" role="img" aria-label="Kliimabot"><g transform="translate(-6.4 -3) scale(.075)"><path class="logo-house" d="M224 480 512 192 800 480V768H224Z" fill="none" stroke-width="64" stroke-linejoin="round"/><path d="M336 576H392L465.9 448 576.8 640 613.7 576H688" fill="none" stroke="#17A398" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></g><text class="logo-text" x="76" y="43" font-family="IBM Plex Sans, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.3">Kliimabot</text></svg>
-  </header>
+<div class="kb">
 
-  <main>
-    <h1>We keep watch over the heating in apartment buildings.</h1>
-    <p class="lead">Kliimabot connects to the controllers of a building's heating system (boilers, district-heating substations and hot water) and watches them around the clock. When something goes wrong, the people responsible hear about it straight away.</p>
-
-    <section class="card">
-      <h2>Who it's for</h2>
-      <p>Housing associations (korteriühistud), the maintenance companies that look after their buildings, and our own operators. We are piloting the service in Estonia now.</p>
-    </section>
-
-    <section class="card">
-      <h2>What we send by email</h2>
-      <ul>
-        <li>Fault alarms, for example when a boiler stops or hot water runs cold.</li>
-        <li>Sign-in links for the customer portal.</li>
-        <li>Monthly reports on how each building's heating ran.</li>
-      </ul>
-      <p>Email goes only to registered users of a customer account. Users choose which alarms they get, and we send no marketing.</p>
-    </section>
-
-    <section class="card">
-      <h2>Customer portal</h2>
-      <p>Customers sign in at <a href="https://app.kliimabot.com">app.kliimabot.com</a>. Accounts are set up by us or by the customer's administrator.</p>
-      <a class="btn" href="https://app.kliimabot.com">Sign in</a>
-    </section>
-
-    <section class="card et" lang="et">
-      <h2>Eesti keeles</h2>
-      <p>Kliimabot jälgib kortermajade küttesüsteeme. Ühendume hoone küttesüsteemi kontrolleritega (katlad, kaugkütte soojussõlmed, soe vesi) ja hoiame neil ööpäevaringselt silma peal. Kui midagi läheb valesti, saavad vastutavad inimesed (korteriühistu esimees, hooldusettevõte või meie operaatorid) sellest kohe teada.</p>
-      <p>E-kirju saadame ainult konto registreeritud kasutajatele: rikketeated, sisselogimislingid ja igakuised aruanded. Reklaami me ei saada.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>Kliimabot OÜ</strong> · registry code 17638770 · Olevi põik 5, 10920 Tallinn, Estonia<br>
-    Contact: <a href="mailto:info@kliimabot.com">info@kliimabot.com</a></p>
-  </footer>
+<header class="glass" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(1120px,calc(100% - 24px));box-sizing:border-box;padding:8px 8px 8px 20px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F5F5F7"><svg width="28" height="28" viewBox="160 128 704 704" aria-hidden="true"><path d="M224 480 L512 192 800 480 800 768 224 768 Z" fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linejoin="round"/><path d="M336 576 L392 576 465.9 448 576.8 640 613.7 576 688 576" fill="none" stroke="#3CC6B4" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-weight:600;font-size:19px;letter-spacing:-.01em">Kliimabot</span></a>
+<nav class="navlinks" style="gap:26px;align-items:center;font-size:14px">
+<a href="#s1" style="color:rgba(235,235,245,.78);text-decoration:none"><span lang="et">Kuidas töötab</span><span lang="en">How it works</span></a>
+<a href="#yhistule" style="color:rgba(235,235,245,.78);text-decoration:none"><span lang="et">Ühistule</span><span lang="en">Associations</span></a>
+<a href="#hooldusele" style="color:rgba(235,235,245,.78);text-decoration:none"><span lang="et">Hooldusettevõttele</span><span lang="en">Service companies</span></a>
+<a href="#kontakt" style="color:rgba(235,235,245,.78);text-decoration:none"><span lang="et">Kontakt</span><span lang="en">Contact</span></a>
+<a href="https://app.kliimabot.com" style="color:rgba(235,235,245,.78);text-decoration:none"><span lang="et">Logi sisse</span><span lang="en">Sign in</span></a>
+</nav>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="langs" role="group" aria-label="Keel / Language"><button type="button" data-lang="et">ET</button><button type="button" data-lang="en">EN</button></div>
+<a class="hcta btn" href="#kontakt" style="min-height:44px;padding:0 20px;font-size:14px"><span lang="et">Võta ühendust</span><span lang="en">Get in touch</span></a>
 </div>
+</header>
+
+<div data-scroller="" style="position:relative" id="top">
+<div class="stage">
+<canvas data-kb="" role="img" aria-label="3D-kortermaja tehnosüsteemidega / 3D apartment building with its technical systems" style="width:100%;height:100%;display:block"></canvas>
+<div style="position:absolute;inset:0;pointer-events:none">
+<div class="lbl" data-label="a_sub"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF9F0A"></span><span lang="et">Küttesõlm</span><span lang="en">Heating substation</span></div>
+<div class="lbl" data-label="a_dh"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF9F0A"></span><span lang="et">Kaugküte</span><span lang="en">District heating</span></div>
+<div class="lbl" data-label="a_rad"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF9F0A"></span><span lang="et">Radiaatorid</span><span lang="en">Radiators</span></div>
+<div class="lbl" data-label="a_pv"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FFD60A"></span><span lang="et">Päikesepark</span><span lang="en">Solar array</span></div>
+<div class="lbl" data-label="a_inv"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FFD60A"></span><span lang="et">Inverter</span><span lang="en">Inverter</span></div>
+<div class="lbl" data-label="a_boil"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF9F0A"></span><span lang="et">Boilerid</span><span lang="en">Hot water tanks</span></div>
+<div class="lbl" data-label="a_ahu"><span style="width: 7px; height: 7px; border-radius: 4px; background: #64D2FF"></span><span lang="et">Ventilatsiooniseadmed</span><span lang="en">Ventilation units</span></div>
+<div class="lbl" data-label="a_in"><span style="width: 7px; height: 7px; border-radius: 4px; background: #64D2FF"></span><span lang="et">Värske õhk sisse</span><span lang="en">Fresh air in</span></div>
+<div class="lbl" data-label="a_out"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF9F0A"></span><span lang="et">Väljatõmme</span><span lang="en">Exhaust air out</span></div>
+<div class="lbl" data-label="a_meter"><span style="width: 7px; height: 7px; border-radius: 4px; background: #64D2FF"></span><span lang="et">Veemõõtja</span><span lang="en">Water meter</span></div>
+<div class="lbl" data-label="a_leak"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF453A"></span><span lang="et">Vesi jookseb tunde → teavitus</span><span lang="en">Water running for hours → alert</span></div>
+<div class="lbl" data-label="a_edge"><span style="width: 7px; height: 7px; border-radius: 4px; background: #3CC6B4"></span><span lang="et">Kliimaboti seade</span><span lang="en">Kliimabot box</span></div>
+<div class="lbl" data-label="a_cloud"><span style="width: 7px; height: 7px; border-radius: 4px; background: #3CC6B4"></span><span lang="et">Kliimaboti rakendus</span><span lang="en">Kliimabot app</span></div>
+<div class="lbl" data-label="a_alarm"><span style="width: 7px; height: 7px; border-radius: 4px; background: #FF9F0A"></span><span lang="et">Häire → esimehe telefon</span><span lang="en">Alarm → chairman's phone</span></div>
+</div>
+<div class="dots glass" aria-label="Peatükid / Chapters"></div>
+<div style="position:absolute;left:6vw;bottom:28px;display:flex;align-items:baseline;gap:12px;font-size:13px;color:rgba(235,235,245,.6);letter-spacing:.04em"><span id="stepNum" style="font-weight:600;color:#F5F5F7">00</span><span id="stepName"></span></div>
+</div>
+
+<div class="over">
+
+<section class="sec l" data-sec="0">
+<div class="card" style="max-width:620px;gap:22px;padding:8px 0">
+<p class="eyebrow" style="color:#3CC6B4">Kliimabot</p>
+<h1 style="margin:0;font-weight:700;font-size:clamp(42px,5.6vw,84px);line-height:1;letter-spacing:-.045em;overflow-wrap:break-word"><span lang="et">Maja tehnika on valve all.</span><span lang="en">Your building's systems, watched.</span></h1>
+<p style="margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:rgba(235,235,245,.8)"><span lang="et">Kliimabot jälgib kortermaja küttesõlme, ventilatsiooni ja teisi tehnosüsteeme ööpäev läbi. Kui midagi läheb katki või hakkab vaikselt halvenema, saab õige inimene teate, ja Kliimabot kontrollib, et viga päriselt kaob.</span><span lang="en">Kliimabot watches an apartment building's heating substation, ventilation and other technical systems around the clock. When something breaks or slowly starts to go wrong, the right person hears about it, and Kliimabot checks that the fault is really gone.</span></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn" href="#yhistule"><span lang="et">Ühistule</span><span lang="en">For associations</span></a>
+<a class="btn glass ghost" href="#hooldusele"><span lang="et">Hooldusettevõttele</span><span lang="en">For service companies</span></a>
+</div>
+<p style="margin:0;font-size:13px;color:rgba(235,235,245,.55)"><span lang="et">Töötab Tapal kahes kortermajas · Keri ja vaata hoone sisse</span><span lang="en">Running in two apartment buildings in Tapa · Scroll to look inside</span></p>
+</div>
+</section>
+
+<section class="sec r" data-sec="1" id="s1"><div class="card glass">
+<p class="eyebrow" style="color:#3CC6B4"><span lang="et">01 · Ühes vaates</span><span lang="en">01 · One view</span></p>
+<span class="st live"><span lang="et">Töötab</span><span lang="en">Working now</span></span>
+<h2><span lang="et">Kõik tehnosüsteemid ühes rakenduses</span><span lang="en">Every technical system in one app</span></h2>
+<p><span lang="et">Küttesõlm, ventilatsioon, soojuspump ja boiler telefonis ja veebis. Igaüks näeb seda, mida vajab: esimees hoone olekut, hooldusettevõte kõiki näite ja nende ajalugu.</span><span lang="en">Heating substation, ventilation, heat pump and boiler on the phone and the web. Everyone sees what they need: the chairman the building's state, the service company every reading and its history.</span></p>
+<p><span lang="et">Midagi ei vahetata välja. Kliimabot ainult loeb maja olemasolevat automaatikat ega muuda selle seadeid.</span><span lang="en">Nothing is replaced. Kliimabot only reads the building's existing automation and never changes its settings.</span></p>
+</div></section>
+
+<section class="sec l" data-sec="2"><div class="card glass">
+<p class="eyebrow" style="color:#FF9F0A"><span lang="et">02 · Küte</span><span lang="en">02 · Heating</span></p>
+<span class="st live"><span lang="et">Töötab</span><span lang="en">Working now</span></span>
+<h2><span lang="et">Varajane hoiatus, mitte üllatus</span><span lang="en">An early warning, not a surprise</span></h2>
+<p><span lang="et">Kliimabot märkab, kui näit hakkab aeglaselt halvenema, näiteks küttesüsteemi rõhk langeb nädalate jooksul, ja annab sellest teada enne, kui elanikud külmetavad. Iga teate juures on kirjas, mida see tähendab ja mis juhtub, kui midagi ei tehta.</span><span lang="en">Kliimabot notices when a reading slowly gets worse, such as heating pressure falling over weeks, and says so before residents get cold. Every message says what it means and what happens if nobody acts.</span></p>
+<p><span lang="et">Kui hooldus märgib vea parandatuks, kontrollib Kliimabot näitude järgi, et viga on päriselt kadunud.</span><span lang="en">When the service company marks a fault fixed, Kliimabot checks the readings to see that it really is.</span></p>
+</div></section>
+
+<section class="sec r" data-sec="3"><div class="card glass">
+<p class="eyebrow" style="color:#FFD60A"><span lang="et">03 · Päikesepark</span><span lang="en">03 · Solar</span></p>
+<span class="st plan"><span lang="et">Tulekul</span><span lang="en">Coming</span></span>
+<h2><span lang="et">Päikesepargi toodang ja rikked</span><span lang="en">Solar output and faults</span></h2>
+<p><span lang="et">Kliimabot hakkab näitama katusel toodetud energiat ja märkama, kui toodang ootamatult langeb, näiteks inverteri rikke tõttu.</span><span lang="en">Kliimabot will show the energy made on the roof and notice when output drops unexpectedly, for example after an inverter fault.</span></p>
+</div></section>
+
+<section class="sec l" data-sec="4"><div class="card glass">
+<p class="eyebrow" style="color:#64D2FF"><span lang="et">04 · Ventilatsioon</span><span lang="en">04 · Ventilation</span></p>
+<span class="st live"><span lang="et">Töötab</span><span lang="en">Working now</span></span>
+<h2><span lang="et">Värske õhk, nagu projekteeritud</span><span lang="en">Fresh air, as designed</span></h2>
+<p><span lang="et">Kliimabot jälgib ventilatsiooniseadme õhuhulka ja temperatuure ning annab teada, kui filter hakkab ummistuma, enne kui õhk korterites halveneb.</span><span lang="en">Kliimabot follows the ventilation unit's airflow and temperatures and warns when a filter starts to clog, before the air in the flats gets worse.</span></p>
+</div></section>
+
+<section class="sec r" data-sec="5"><div class="card glass">
+<p class="eyebrow" style="color:#FF9F0A"><span lang="et">05 · Soe vesi</span><span lang="en">05 · Hot water</span></p>
+<span class="st pilot"><span lang="et">Piloot</span><span lang="en">In pilot</span></span>
+<h2><span lang="et">Soe vesi odavama energiaga</span><span lang="en">Hot water from cheaper energy</span></h2>
+<p><span lang="et">Kus majal on elektriboiler, lubab Kliimabot selle tööle siis, kui elekter on odavam kui kaugküte, oma lülitiga ja maja automaatikat muutmata.</span><span lang="en">Where the building has an electric boiler, Kliimabot lets it run when electricity is cheaper than district heating, through its own switch and without touching the building's automation.</span></p>
+<p class="fine"><span lang="et">Kui Kliimabot on välja lülitatud või rikkis, teeb maja sooja vett nagu varem.</span><span lang="en">If Kliimabot is switched off or broken, the building makes hot water as before.</span></p>
+</div></section>
+
+<section class="sec l" data-sec="6"><div class="card glass">
+<p class="eyebrow" style="color:#64D2FF"><span lang="et">06 · Lekkehoiatus</span><span lang="en">06 · Leak warning</span></p>
+<span class="st plan"><span lang="et">Tulekul</span><span lang="en">Coming</span></span>
+<h2><span lang="et">Leke ei jää märkamata</span><span lang="en">A leak doesn't go unnoticed</span></h2>
+<p><span lang="et">Kliimabot hakkab maja veemõõtja järgi märkama, kui vesi jookseb tunde järjest või kulu on ebatavaliselt suur.</span><span lang="en">From the building's water meter, Kliimabot will notice when water runs for hours or use is unusually high.</span></p>
+</div></section>
+
+<section class="sec r" data-sec="7"><div class="card glass">
+<p class="eyebrow" style="color:#3CC6B4"><span lang="et">07 · Häired ja tellimused</span><span lang="en">07 · Alarms and orders</span></p>
+<span class="st live"><span lang="et">Töötab</span><span lang="en">Working now</span></span>
+<h2><span lang="et">Häire jõuab otsustajani</span><span lang="en">The alarm reaches whoever decides</span></h2>
+<p><span lang="et">Kriitiline häire jõuab ühistu esimehe telefoni. Ühe puudutusega tellib ta hooldusettevõtte ja näeb, millal töö on tehtud. Kui ühistul on ööpäevaringne hooldusleping, läheb häire otse hooldusele.</span><span lang="en">A critical alarm reaches the association chairman's phone. With one tap they order the service company, and see when the job is done. Where the association has a round-the-clock contract, the alarm goes straight to the service company.</span></p>
+<p><span lang="et">Kliimaboti seade töötab majas kohapeal. Kui internet kaob, töötab maja edasi nagu tavaliselt.</span><span lang="en">The Kliimabot box works on site. If the internet drops, the building runs as usual.</span></p>
+</div></section>
+
+</div>
+</div>
+
+<section class="band" id="kellele">
+<p class="eyebrow" style="color:#3CC6B4;margin-bottom:12px"><span lang="et">Kellele</span><span lang="en">Who it's for</span></p>
+<h2><span lang="et">Ühistule rahu, hooldusele parem töö.</span><span lang="en">Peace of mind for the association, better work for the service company.</span></h2>
+<div class="duo">
+<div class="glass panel" id="yhistule">
+<h3><span lang="et">Ühistu esimehele ja juhatusele</span><span lang="en">For the association's chairman and board</span></h3>
+<ul>
+<li><span><span lang="et">Kui kõik on korras, on avaleht rahulik ja tühi.</span><span lang="en">When all is well, the home screen is calm and empty.</span></span></li>
+<li><span><span lang="et">Kriitiline häire telefoni ja hooldus tellitud ühe puudutusega.</span><span lang="en">A critical alarm on your phone, and the service company ordered with one tap.</span></span></li>
+<li><span><span lang="et">Näete, kui kiiresti viga parandati.</span><span lang="en">You see how quickly a fault was fixed.</span></span></li>
+<li><span><span lang="et">Varajased hoiatused enne, kui väikesest murest saab kallis remont.</span><span lang="en">Early warnings before a small issue becomes an expensive repair.</span></span></li>
+<li><span><span lang="et">Hoone andmed kuuluvad ühistule.</span><span lang="en">The building's data belongs to the association.</span></span></li>
+</ul>
+<p class="lead" style="font-size:16px"><span lang="et">Kliimaboti paigaldab hooldusettevõte, tavaliselt renoveerimise käigus. Kui Teie hooldusettevõte seda veel ei paku, kirjutage meile ja soovitame partneri.</span><span lang="en">A service company installs Kliimabot, usually during the renovation. If yours doesn't offer it yet, write to us and we'll suggest a partner.</span></p>
+<a class="btn" href="#kontakt" data-role="esimees"><span lang="et">Küsi lisa</span><span lang="en">Ask about it</span></a>
+</div>
+<div class="glass panel" id="hooldusele">
+<h3><span lang="et">Hooldusettevõttele</span><span lang="en">For service companies</span></h3>
+<ul>
+<li><span><span lang="et">Näete enne väljasõitu, mis majas toimub.</span><span lang="en">See what is happening in a building before you drive out.</span></span></li>
+<li><span><span lang="et">Varajastest hoiatustest saab planeeritud töö, mitte öine väljakutse.</span><span lang="en">Early warnings become planned work, not a night call-out.</span></span></li>
+<li><span><span lang="et">Paigaldate ja seadistate hoone ise, rakenduses samm-sammult.</span><span lang="en">Install and set up a building yourselves, step by step in the app.</span></span></li>
+<li><span><span lang="et">Teie nimi ja logo on esimehe telefonis.</span><span lang="en">Your name and logo are on the chairman's phone.</span></span></li>
+<li><span><span lang="et">Ööpäevaringne teenus, mida saate ühistutele pakkuda.</span><span lang="en">A round-the-clock service you can offer associations.</span></span></li>
+</ul>
+<a class="btn" href="#kontakt" data-role="hooldus"><span lang="et">Hakka partneriks</span><span lang="en">Become a partner</span></a>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="split">
+<div>
+<p class="eyebrow" style="color:#3CC6B4;margin-bottom:12px"><span lang="et">Kuidas see käib</span><span lang="en">How it works</span></p>
+<h2><span lang="et">Kolm sammu, hooldusettevõtte käes.</span><span lang="en">Three steps, in the service company's hands.</span></h2>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div class="step"><b>1</b><div><h3><span lang="et">Seade tehnoruumi</span><span lang="en">A box in the plant room</span></h3><p><span lang="et">Hooldusettevõte paigaldab Kliimaboti seadme hoone tehnoruumi.</span><span lang="en">The service company fits the Kliimabot box in the building's plant room.</span></p></div></div>
+<div class="step"><b>2</b><div><h3><span lang="et">Süsteemid ühendatud</span><span lang="en">Systems connected</span></h3><p><span lang="et">Rakendus juhatab läbi seadistuse, iga näit kontrollitakse seadme enda näidu vastu.</span><span lang="en">The app guides the setup, and every reading is checked against the equipment's own display.</span></p></div></div>
+<div class="step"><b>3</b><div><h3><span lang="et">Esimees kutsutud</span><span lang="en">Chairman invited</span></h3><p><span lang="et">Esimees saab kutse ja hoone on valve all.</span><span lang="en">The chairman gets an invitation, and the building is being watched.</span></p></div></div>
+</div>
+</div>
+<div class="glass" style="padding:28px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:rgba(235,235,245,.7)"><span><span lang="et">Näidis · hoone olek</span><span lang="en">Example · building status</span></span><span class="st live"><span lang="et">Kõik korras</span><span lang="en">All well</span></span></div>
+<div class="row"><span><span lang="et">Küttesõlm</span><span lang="en">Heating substation</span></span><span style="color:#7FE0D3"><span lang="et">Normaalne</span><span lang="en">Normal</span></span></div>
+<div class="row"><span><span lang="et">Ventilatsioon</span><span lang="en">Ventilation</span></span><span style="color:#FF9F0A"><span lang="et">Filter ummistub · 1 hoiatus</span><span lang="en">Filter clogging · 1 warning</span></span></div>
+<div class="row"><span><span lang="et">Soe vesi</span><span lang="en">Hot water</span></span><span style="color:#7FE0D3"><span lang="et">Normaalne</span><span lang="en">Normal</span></span></div>
+<div class="row" style="border:0"><span><span lang="et">Kliimaboti seade</span><span lang="en">Kliimabot box</span></span><span style="color:#7FE0D3"><span lang="et">Ühenduses</span><span lang="en">Online</span></span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<p class="eyebrow" style="color:#3CC6B4;margin-bottom:12px"><span lang="et">Andmed ja turvalisus</span><span lang="en">Data and security</span></p>
+<h2><span lang="et">Ühistu andmed, ühistu otsus.</span><span lang="en">The association's data, the association's call.</span></h2>
+<div class="quad">
+<div class="glass tile"><h3><span lang="et">Ainult loeb</span><span lang="en">Read only</span></h3><p><span lang="et">Kliimabot ei muuda kunagi maja automaatika seadeid.</span><span lang="en">Kliimabot never changes the building automation's settings.</span></p></div>
+<div class="glass tile"><h3><span lang="et">Hoone tasand</span><span lang="en">Building level</span></h3><p><span lang="et">Loeme hoone andmeid, mitte üksikute korterite tarbimist.</span><span lang="en">We read the building's data, not single flats' use.</span></p></div>
+<div class="glass tile"><h3><span lang="et">Euroopa Liidus</span><span lang="en">In the EU</span></h3><p><span lang="et">Andmed on Euroopa Liidu serveris, varukoopiad krüpteeritud.</span><span lang="en">Data is on an EU server, with encrypted backups.</span></p></div>
+<div class="glass tile"><h3><span lang="et">Kõik logitud</span><span lang="en">Everything logged</span></h3><p><span lang="et">Iga toiming on logitud. Lepingu lõpus saab ühistu oma andmed kaasa.</span><span lang="en">Every action is logged. At the end of a contract the association takes its data.</span></p></div>
+</div>
+</section>
+
+<section class="band" id="e-kirjad" style="padding-top:40px">
+<div class="duo">
+<div class="glass tile" style="padding:28px"><h3><span lang="et">Mida saadame e-postiga</span><span lang="en">What we send by email</span></h3>
+<p><span lang="et">Rikketeated, sisselogimislingid ja igakuised aruanded, ainult kliendikonto registreeritud kasutajatele. Iga kasutaja valib, milliseid teateid ta saab. Reklaami me ei saada.</span><span lang="en">Fault alarms, sign-in links and monthly reports, only to registered users of a customer account. Each user chooses which alerts they get. We send no marketing.</span></p></div>
+<div class="glass tile" style="padding:28px"><h3><span lang="et">Kliendiportaal</span><span lang="en">Customer portal</span></h3>
+<p><span lang="et">Kliendid logivad sisse aadressil <a href="https://app.kliimabot.com">app.kliimabot.com</a> või Kliimaboti rakenduses. Kontod loob hooldusettevõte või meie.</span><span lang="en">Customers sign in at <a href="https://app.kliimabot.com">app.kliimabot.com</a> or in the Kliimabot app. Accounts are set up by the service company or by us.</span></p></div>
+</div>
+</section>
+
+<section class="band" id="kontakt" style="padding-bottom:110px">
+<div class="glass" style="padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0"><span lang="et">Võta ühendust.</span><span lang="en">Get in touch.</span></h2>
+<p class="lead" style="margin:0"><span lang="et">Kirjutage meile, olete Te ühistu, hooldusettevõte, ehitaja või projekteerija. Iga hoone on veidi erinev, seega räägime enne hinnast.</span><span lang="en">Write to us, whether you're an association, a service company, a contractor or a designer. Every building is a little different, so we talk before we price.</span></p>
+<form id="qf" class="qf" novalidate style="display:flex;flex-direction:column;gap:20px">
+<div class="qgrid">
+<label><span><span lang="et">Nimi *</span><span lang="en">Name *</span></span><input type="text" name="name" autocomplete="name" required></label>
+<label><span><span lang="et">E-post *</span><span lang="en">Email *</span></span><input type="email" name="email" autocomplete="email" required></label>
+<label><span><span lang="et">Telefon</span><span lang="en">Phone</span></span><input type="tel" name="phone" autocomplete="tel"></label>
+<label><span><span lang="et">Teie roll</span><span lang="en">Your role</span></span><select name="role">
+<option value="">Valige / Choose</option>
+<option value="esimees">Ühistu esimees või juhatuse liige / Association chairman or board</option>
+<option value="haldur">Haldur / Property manager</option>
+<option value="hooldus">Hooldusettevõte / Service company</option>
+<option value="ehitaja">Ehitaja või projekteerija / Contractor or designer</option>
+<option value="muu">Muu / Other</option>
+</select></label>
+</div>
+<label><span><span lang="et">Hoone aadress (kui on)</span><span lang="en">Building address (if any)</span></span><input type="text" name="addr" autocomplete="street-address"></label>
+<label><span><span lang="et">Sõnum</span><span lang="en">Message</span></span><textarea name="note" rows="4"></textarea></label>
+<label class="qconsent"><input type="checkbox" name="consent" value="yes"><span><span lang="et">Nõustun, et Kliimabot OÜ kasutab neid andmeid minuga ühenduse võtmiseks (<a href="#privaatsus">privaatsus</a>). *</span><span lang="en">I agree that Kliimabot OÜ uses these details to contact me (<a href="#privaatsus">privacy</a>). *</span></span></label>
+<p id="qerr" role="alert" hidden></p>
+<button type="submit" class="btn"><span lang="et">Saada</span><span lang="en">Send</span></button>
+</form>
+<div id="qdone" hidden style="display:flex;flex-direction:column;gap:14px">
+<p class="lead" style="margin:0"><span lang="et">Teie e-posti programm avanes valmis kirjaga. Kui ei avanenud, kirjutage aadressile info@kliimabot.com.</span><span lang="en">Your email app opened with the message ready. If it didn't, write to info@kliimabot.com.</span></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a id="qmail" class="btn" href="mailto:info@kliimabot.com"><span lang="et">Ava kiri uuesti</span><span lang="en">Open the email again</span></a><button type="button" id="qagain" class="btn glass ghost"><span lang="et">Muuda</span><span lang="en">Edit</span></button></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="privaatsus" style="padding-top:0;padding-bottom:80px">
+<div class="glass tile" style="padding:28px">
+<h3><span lang="et">Privaatsus</span><span lang="en">Privacy</span></h3>
+<p><span lang="et">Vastutav töötleja on Kliimabot OÜ (registrikood 17638770, Olevi põik 5, 10920 Tallinn, info@kliimabot.com).</span><span lang="en">The controller is Kliimabot OÜ (registry code 17638770, Olevi põik 5, 10920 Tallinn, info@kliimabot.com).</span></p>
+<p><span lang="et">Kontaktivorm ei saada midagi ise: see avab Teie e-posti programmis valmis kirja. Saame ainult selle, mille Te meile saadate, ja kasutame seda ainult Teile vastamiseks. Kustutame kirjavahetuse, kui seda enam vaja pole, hiljemalt kahe aasta pärast.</span><span lang="en">The contact form sends nothing by itself: it opens a ready email in your email app. We get only what you send us, and use it only to reply to you. We delete the correspondence when it is no longer needed, after two years at the latest.</span></p>
+<p><span lang="et">See leht ei kasuta küpsiseid ega analüütikat ja laadib kõik failid oma serverist. Teie brauser jätab meelde ainult keelevaliku.</span><span lang="en">This site uses no cookies and no analytics, and loads every file from its own server. Your browser remembers only your language choice.</span></p>
+<p><span lang="et">Võite küsida oma andmete koopiat või nende kustutamist aadressil info@kliimabot.com. Kaebuse saab esitada Andmekaitse Inspektsioonile.</span><span lang="en">You can ask for a copy of your data, or for it to be deleted, at info@kliimabot.com. You can complain to the Estonian Data Protection Inspectorate.</span></p>
+</div>
+</section>
+
+<footer style="position:relative;max-width:1200px;margin:0 auto;padding:32px 24px 48px;box-sizing:border-box;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(235,235,245,.55)">
+<span>© 2026 Kliimabot OÜ · <a href="#privaatsus"><span lang="et">Privaatsus</span><span lang="en">Privacy</span></a> · <span lang="et">registrikood</span><span lang="en">registry code</span> 17638770 · Olevi põik 5, 10920 Tallinn · <a href="mailto:info@kliimabot.com">info@kliimabot.com</a></span>
+<span><span lang="et">Esimene hoolduspartner: Viru Küte, Rakvere</span><span lang="en">First service partner: Viru Küte, Rakvere</span></span>
+</footer>
+
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
