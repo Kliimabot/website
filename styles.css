@@ -1,4 +1,6 @@
 /* From Magnus's draft (Kliimabot koduleht, Oct 2026). Brand (Dec 2026): petrol grounds, mint accent, IBM Plex Sans + Manrope (see index.html). */
+/* In-page links: stop below the floating header (it ends about 76 px down). Only targets without top padding of their own; the full-height 3D steps stay flush. */
+.panel,#eramajale,#privaatsus{scroll-margin-top:96px}
 body{margin:0;background:#061113}
 a{color:#3CC6B4}a:hover{color:#7FE0D3}
 :root{--sh:min(100vh,1100px)}
